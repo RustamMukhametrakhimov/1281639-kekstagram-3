@@ -8,9 +8,9 @@ const bigPicture = document.querySelector('.big-picture');
 const bigPictureImage = bigPicture.querySelector('.big-picture__img img');
 const likesCount = bigPicture.querySelector('.likes-count');
 const pictureCaption = bigPicture.querySelector('.social__caption');
-const commentsCounter = bigPicture.querySelector('.social__comment-count');
-const commentsShowCount = bigPicture.querySelector('.social__comment-shown-count');
-const commentsTotalCount = bigPicture.querySelector('.social__comment-total-count');
+const socialCommentsShownCount = bigPicture.querySelector('.social__comment-shown-count');
+const socialCommentsTotalCount = bigPicture.querySelector('.social__comment-total-count');
+const socialCommentsText = bigPicture.querySelector('.social__comment-text');
 const socialComments = bigPicture.querySelector('.social__comments');
 const loadCommentsButton = bigPicture.querySelector('.comments-loader');
 const pictureCloseButton = bigPicture.querySelector('.big-picture__cancel');
@@ -64,15 +64,22 @@ const renderComment = (comment) => {
 };
 
 
-const renderComments = (comments) => {
-  commentsCounter.classList.add('hidden');
-  loadCommentsButton.classList.add('hidden');
+const renderComments = () => {
+  socialComments.innerHTML = '';
+  commentsCount = (commentsCount > currentComments.length) ? currentComments.length : commentsCount;
 
-  commentsCount = comments.length;
-  currentComments = comments.slice();
+  socialCommentsShownCount.textContent = commentsCount;
+  socialCommentsTotalCount.textContent = currentComments.length;
+  socialCommentsText.textContent = numDecline(currentComments.length, 'комментария', 'комментариев', 'комметариев');
 
   for (let i = 0; i < commentsCount; i++) {
     commentFragment.appendChild(renderComment(currentComments[i]));
+  }
+
+  if (currentComments.length <= COMMENTS_STEP || commentsCount >= currentComments.length) {
+    loadCommentsButton.classList.add('hidden');
+  } else {
+    loadCommentsButton.classList.remove('hidden');
   }
 
   socialComments.appendChild(commentFragment);
@@ -89,7 +96,7 @@ const showBigPicture = (picture) => {
 
   show(picture);
 
-  renderComments(picture.comments);
+  renderComments();
 
   document.addEventListener('keydown', onBigPictureEscKeydown);
 
