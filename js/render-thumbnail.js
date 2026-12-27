@@ -1,13 +1,23 @@
+import { showBigPicture } from './show-big-picture.js';
+
 const thumbnailTemplate = document.querySelector('#picture').content.querySelector('.picture');
 const container = document.querySelector('.pictures');
 
 const createThumbnail = (thumbnail) => {
+  const {url, description, comments, likes} = thumbnail;
   const picture = thumbnailTemplate.cloneNode(true);
 
-  picture.querySelector('.picture__img').src = thumbnail.url;
-  picture.querySelector('.picture__img').alt = thumbnail.description;
-  picture.querySelector('.picture__comments').textContent = thumbnail.comments.length;
-  picture.querySelector('.picture__likes').textContent = thumbnail.likes;
+  picture.querySelector('.picture__img').src = url;
+  picture.querySelector('.picture__img').alt = description;
+  picture.querySelector('.picture__comments').textContent = comments.length;
+  picture.querySelector('.picture__likes').textContent = likes;
+
+  const onThumbnailElementClick = (evt) => {
+    evt.preventDefault();
+    showBigPicture(thumbnail);
+  };
+
+  picture.addEventListener('click', onThumbnailElementClick);
 
   return picture;
 };

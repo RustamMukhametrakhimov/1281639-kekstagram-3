@@ -1,5 +1,14 @@
 import { getRandomInteger, getRandomArrayElement, createIdGenerator } from './util.js';
+
+//константы для данного модуля
 const GALLERY_LENGTH = 25;
+const AVATAR_MIN_ID = 1;
+const AVATAR_MAX_ID = 6;
+const MIN_LIKES = 15;
+const MAX_LIKES = 200;
+const MIN_COMMENTS_COUNT = 0;
+const MAX_COMMENTS_COUNT = 30;
+
 
 const NAMES = [
   'Николай',
@@ -52,7 +61,7 @@ const DESCRIPTIONS = [
 ];
 
 
-const createMessage = () =>
+const createMessage = () => //функция генерирует комментарий из массова комментариев, из одного или двух значений
   Array.from({ length: getRandomInteger(1, 2) }, () =>
     getRandomArrayElement(COMMENTS)
   ).join(' ');
@@ -62,7 +71,7 @@ const createCommentId = createIdGenerator();
 
 const createComment = () =>({
   id: createCommentId(),
-  avatar: `img/avatar-${getRandomInteger(1, 6)}.svg`,
+  avatar: `img/avatar-${getRandomInteger(AVATAR_MIN_ID, AVATAR_MAX_ID)}.svg`,
   message: createMessage(),
   name: getRandomArrayElement(NAMES)
 });
@@ -71,9 +80,9 @@ const createPicture = (index) => ({
   id: index,
   url: `photos/${index + 1}.jpg`,
   description: DESCRIPTIONS[index], //добавляем описания к соответствующим фото, порядок фото известен
-  likes: getRandomInteger(15, 200),
+  likes: getRandomInteger(MIN_LIKES, MAX_LIKES),
   comments: Array.from(
-    { length: getRandomInteger(0, 30) },
+    { length: getRandomInteger(MIN_COMMENTS_COUNT, MAX_COMMENTS_COUNT) },
     () => createComment()
   ),
 });

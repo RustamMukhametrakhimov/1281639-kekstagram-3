@@ -1,4 +1,4 @@
-import { createGallery } from './data';
-import { renderThumbnails } from './render-thumbnail';
+import { createGallery } from './data.js';
+import { renderThumbnails } from './render-thumbnail.js';
 
 renderThumbnails(createGallery());
